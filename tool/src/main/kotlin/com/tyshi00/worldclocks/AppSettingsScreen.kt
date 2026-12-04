@@ -145,9 +145,9 @@ class AppSettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         // Screen is black (dark theme) when invertColors is false,
-                        // so show TOGGLE_ON (knob on the left) in that state.
+                        // so show TOGGLE_STATE_ON (knob on the left) in that state.
                         LightIcon(
-                            icon = if (state.invertColors) LightIcons.TOGGLE_OFF else LightIcons.TOGGLE_ON,
+                            icon = if (state.invertColors) LightIcons.TOGGLE_STATE_OFF else LightIcons.TOGGLE_STATE_ON,
                             modifier = Modifier.padding(end = 0.75f.gridUnitsAsDp()),
                         )
                         LightText(

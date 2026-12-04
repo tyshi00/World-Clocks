@@ -1,5 +1,3 @@
-import java.util.Properties
-
 pluginManagement {
     repositories {
         google()
@@ -8,25 +6,13 @@ pluginManagement {
     }
 }
 
-val localProperties = Properties()
-val localPropertiesFile = file("local.properties")
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.inputStream().use { localProperties.load(it) }
-}
-val ghUsername = localProperties.getProperty("gpr.user") ?: System.getenv("GH_PACKAGES_USER")
-val ghPassword = localProperties.getProperty("gpr.key") ?: System.getenv("GH_PACKAGES_TOKEN")
-
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
         maven {
-            name = "GitHubPackages-Keyboard"
-            url = uri("https://maven.pkg.github.com/lightphone/light-keyboard")
-            credentials {
-                username = ghUsername
-                password = ghPassword
-            }
+            name = "JitPack"
+            url = uri("https://jitpack.io")
         }
     }
 }
@@ -36,14 +22,21 @@ rootProject.name = "light-sdk"
 includeBuild("plugin")
 
 include(":lint-rules")
+
 include(":sdk:shared")
+
 include(":sdk:ui")
+
 include(":sdk:client")
+
 include(":tool")
 
 // The tool builder passes -DlightSdk.toolOnly=true to configure only what
 // :tool needs.
 if (providers.systemProperty("lightSdk.toolOnly").orNull != "true") {
+    include(":sdk:digest")
+    include(":sdk:trust")
+    include(":sdk:trust-apksig")
     include(":sdk:server")
     include(":sdk:emulator")
 }
