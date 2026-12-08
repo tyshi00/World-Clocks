@@ -210,7 +210,7 @@ class ClockHomeScreen(sealedActivity: SealedLightActivity) :
                 }
 
                 LightBottomBar(
-                    items = listOf(
+                    items = listOfNotNull(
                         LightBarButton.LightIcon(
                             icon = LightIcons.SETTINGS,
                             onClick = { navigateTo(screenFactory = { AppSettingsScreen(it, repo) }) },
@@ -231,13 +231,16 @@ class ClockHomeScreen(sealedActivity: SealedLightActivity) :
                         // rather than LightBarButton.LightIcon. A text label
                         // isn't an option here: LightBottomBar hard-caps at 3
                         // items total the moment any item is text.
-                        LightBarButton.Icon(
-                            painter = compareArrowsPainter,
-                            onClick = {
-                                navigateTo(screenFactory = { ComparisonScreen(it, repo) })
-                            },
-                            contentDescription = "Compare",
-                        ),
+                        // Hidden in Split view: its rows already link into Compare.
+                        if (state.homeLayout != HomeLayout.SPLIT) {
+                            LightBarButton.Icon(
+                                painter = compareArrowsPainter,
+                                onClick = {
+                                    navigateTo(screenFactory = { ComparisonScreen(it, repo) })
+                                },
+                                contentDescription = "Compare",
+                            )
+                        } else null,
                         LightBarButton.LightIcon(
                             icon = LightIcons.LIST,
                             onClick = {
